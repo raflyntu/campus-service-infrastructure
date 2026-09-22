@@ -53,7 +53,6 @@ campus-service-infrastructure/
 | 3 | Rafly Akbar Nasution | J0404251038 | Network/DevOps Engineer |
 | 4 | Niyaz Alfatih Satriadi | J0404251069 | Security/Monitoring |
 | 5 | M Faiz Nasrulloh | J0404251023 | Documentation/Testing |
-| 6 | Shobhi Rizqullah | J0404251029 | Database/Application Engineer |
 
 ## 🗺️ Roadmap & Progress Proyek (16 Minggu)
 Proyek ini dikerjakan secara bertahap selama 16 minggu, dengan garis besar sebagai berikut:
