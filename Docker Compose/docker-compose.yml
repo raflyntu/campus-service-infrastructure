@@ -1,0 +1,42 @@
+version: '3.8'
+services:
+  postgres:
+    image: postgres:13
+    environment:
+      POSTGRES_DB: thingsboard
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres_password
+    networks:
+      - iot-network
+
+  thingsboard:
+    image: thingsboard/tb-postgres
+    ports:
+      - "1883:1883" # MQTT Broker
+      - "9090" # Web UI Internal
+    environment:
+      TB_QUEUE_TYPE: in-memory
+      DATABASE_TS_TYPE: sql
+      SPRING_JPA_DATABASE_PLATFORM: org.hibernate.dialect.PostgreSQLDialect
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/thingsboard
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: postgres_password
+    depends_on:
+      - postgres
+    networks:
+      - iot-network
+
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "8088:80" # Ekspos ke Host port 8088
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf
+    depends_on:
+      - thingsboard
+    networks:
+      - iot-network
+
+networks:
+  iot-network:
+    driver: bridge
