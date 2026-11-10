@@ -16,6 +16,7 @@ Sistem monitoring suhu dan kelembapan lingkungan greenhouse berbasis Internet of
   ```bash
   git clone <URL_REPOSITORY_GITLAB>
   cd campus-service-infrastructure
+```
 
 Jalankan container menggunakan Docker Compose:
 docker-compose up -d
