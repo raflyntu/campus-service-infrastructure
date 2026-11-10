@@ -1,52 +1,35 @@
 version: '3.8'
-services:
-  postgres:
-    image: postgres:13
-    environment:
-      POSTGRES_DB: thingsboard
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres_password
-    volumes:
-      - postgres-data:/var/lib/postgresql/data
-    networks:
-      - iot-network
-
-  thingsboard:
-    image: thingsboard/tb-postgres
-    ports:
-      - "1883:1883" 
-      - "9090:9090" 
-    environment:
-      TB_QUEUE_TYPE: in-memory
-      DATABASE_TS_TYPE: sql
-      SPRING_JPA_DATABASE_PLATFORM: org.hibernate.dialect.PostgreSQLDialect
-      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/thingsboard
-      SPRING_DATASOURCE_USERNAME: postgres
-      SPRING_DATASOURCE_PASSWORD: postgres_password
-    volumes:
-      - tb-data:/data
-      - tb-logs:/var/log/thingsboard
-    depends_on:
-      - postgres
-    networks:
-      - iot-network
-
-  nginx:
-    image: nginx:alpine
-    ports:
-      - "8088:80" 
-    volumes:
-      - ./nginx.conf:/etc/nginx/nginx.conf
-    depends_on:
-      - thingsboard
-    networks:
-      - iot-network
-
 networks:
   iot-network:
     driver: bridge
-
 volumes:
-  postgres-data:
-  tb-data:
-  tb-logs:
+  mytb-data:
+  mytb-logs:
+services:
+  mytb-server:
+    image: thingsboard/tb-postgres:3.6.2
+    container_name: mytb-server
+    restart: always
+    ports:
+      - "1883:1883"
+      - "8080:9090"
+    environment:
+      TB_QUEUE_TYPE: in-memory
+    volumes:
+      - mytb-data:/data
+      - mytb-logs:/var/log/thingsboard
+    networks:
+      - iot-network
+
+  mytb-nginx:
+    image: nginx:alpine
+    container_name: mytb-nginx
+    restart: always
+    depends_on:
+      - mytb-server
+    ports:
+      - "8088:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    networks:
+      - iot-network
