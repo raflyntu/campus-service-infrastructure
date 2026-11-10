@@ -1,0 +1,35 @@
+version: '3.8'
+networks:
+  iot-network:
+    driver: bridge
+volumes:
+  mytb-data:
+  mytb-logs:
+services:
+  mytb-server:
+    image: thingsboard/tb-postgres:3.6.2
+    container_name: mytb-server
+    restart: always
+    ports:
+      - "1883:1883"
+      - "8080:9090"
+    environment:
+      TB_QUEUE_TYPE: in-memory
+    volumes:
+      - mytb-data:/data
+      - mytb-logs:/var/log/thingsboard
+    networks:
+      - iot-network
+
+  mytb-nginx:
+    image: nginx:alpine
+    container_name: mytb-nginx
+    restart: always
+    depends_on:
+      - mytb-server
+    ports:
+      - "8088:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    networks:
+      - iot-network
