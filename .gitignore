@@ -1,0 +1,12 @@
+# Folder data lokal Docker / Database
+tb-data/
+tb-logs/
+postgres-data/
+data/
+logs/
+
+# File kredensial dan sistem
+.env
+*.log
+.DS_Store
+Thumbs.db
